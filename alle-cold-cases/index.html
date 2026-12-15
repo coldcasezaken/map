@@ -686,7 +686,7 @@ function renderChart(){
   yearPicker.classList.remove("visible");
   selectedYear="";
  }
- const cats=["Moord","Vermissing","Onbekende doden","Prostitutiemoorden","Overige"];
+ const cats=["Moord","Vermissing","Onbekende doden","Overige"];
  const catCounts=Object.fromEntries(cats.map(c=>[c,cases.filter(x=>x.category===c).length]));
  const dotColors={"Moord":"#3985B8","Vermissing":"#C6534C","Onbekende doden":"#397c78","Prostitutiemoorden":"#3985B8","Overige":"#68778a"};
  $("cc-category-list").innerHTML=cats.map(c=>`<button type="button" class="category-choice ${category===c?"active":""}" data-category="${esc(c)}" aria-pressed="${category===c}"><span class="cat-name"><span class="category-dot" style="background:${dotColors[c]}"></span>${c}</span><strong>${catCounts[c]}</strong></button>`).join("");
