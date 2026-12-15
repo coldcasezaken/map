@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alle Cold Cases | Stichting Coldcasezaken</title>
+<base target="_top">
+ <title>Alle Cold Cases | Stichting Coldcasezaken</title>
 <style>
 #cc-archive-demo{
  --navy:#224576;--red:#C6534C;--ink:#263f60;--muted:#68778a;
@@ -795,14 +796,14 @@ $("cc-year").addEventListener("change",()=>{selectedYear=$("cc-year").value;rend
 $("cc-type").addEventListener("change",()=>{selectedYear="";renderChart();renderCards();});
 $("cc-category-toggle").addEventListener("click",()=>{const panel=$("cc-category-panel");const open=panel.classList.toggle("open");$("cc-category-toggle").setAttribute("aria-expanded",String(open));});
 </script>
+
 <script>
 (function () {
-  function sendArchiveHeight() {
-    const height = Math.max(
-      document.body.scrollHeight,
-      document.documentElement.scrollHeight
-    );
+  const archive = document.getElementById("cc-archive-demo");
+  if (!archive) return;
 
+  function sendArchiveHeight() {
+    const height = Math.ceil(archive.getBoundingClientRect().height);
     parent.postMessage({
       type: "ccArchiveHeight",
       height: height
@@ -810,16 +811,8 @@ $("cc-category-toggle").addEventListener("click",()=>{const panel=$("cc-category
   }
 
   if ("ResizeObserver" in window) {
-    const observer = new ResizeObserver(sendArchiveHeight);
-    observer.observe(document.documentElement);
-    observer.observe(document.body);
+    new ResizeObserver(sendArchiveHeight).observe(archive);
   }
-
-  new MutationObserver(sendArchiveHeight).observe(document.body, {
-    childList: true,
-    subtree: true,
-    attributes: true
-  });
 
   window.addEventListener("load", sendArchiveHeight);
   window.addEventListener("resize", sendArchiveHeight);
@@ -828,4 +821,5 @@ $("cc-category-toggle").addEventListener("click",()=>{const panel=$("cc-category
   setTimeout(sendArchiveHeight, 1000);
 })();
 </script>
-</body></html>
+</body>
+</html>
