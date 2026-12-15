@@ -107,6 +107,10 @@
 @media(max-width:900px){
  #cc-archive-demo{padding-top:0}
 #cc-archive-demo h1{font-size:25px;line-height:1.2;letter-spacing:-.3px;margin-bottom:8px}
+#cc-archive-demo .desktop-break{display:none}
+@media(min-width:901px){
+  #cc-archive-demo .desktop-break{display:block}
+}
  #cc-archive-demo .archive-actions{width:100%;grid-template-columns:1fr 1fr;gap:var(--space);margin-left:0;margin-right:0}
  #cc-archive-demo .archive-actions a{min-width:0;min-height:47px;padding:8px 10px;font-size:14px}
  /* Mobiel: flex-order is expliciet en ongevoelig voor grid-area overrides van het CMS. */
@@ -166,7 +170,7 @@
 <div id="cc-archive-demo">
  <header class="intro">
   <h1>Nederlandse en Belgische cold case zaken</h1>
-  <p>In Nederland zijn er ruim 1.700 cold cases, waarvan de afgelopen twintig jaar meer dan zestig zaken alsnog zijn opgelost, mede dankzij verbeterde DNA-technieken.</p>
+  <p>In Nederland zijn er ruim 1.700 cold cases,<br class="desktop-break"> waarvan de afgelopen twintig jaar meer dan zestig zaken alsnog zijn opgelost, mede dankzij verbeterde DNA-technieken.</p>
 </header><nav class="archive-actions" aria-label="Stichting ondersteunen">
   <a class="action-tip" href="https://www.coldcasezaken.nl/meld-informatie-anoniem">Geef een tip (anoniem)</a>
   <a class="action-support" href="https://www.coldcasezaken.nl/doneer">Steun ons met € 5</a>
