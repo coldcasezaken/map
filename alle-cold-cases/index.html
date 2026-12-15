@@ -795,4 +795,37 @@ $("cc-year").addEventListener("change",()=>{selectedYear=$("cc-year").value;rend
 $("cc-type").addEventListener("change",()=>{selectedYear="";renderChart();renderCards();});
 $("cc-category-toggle").addEventListener("click",()=>{const panel=$("cc-category-panel");const open=panel.classList.toggle("open");$("cc-category-toggle").setAttribute("aria-expanded",String(open));});
 </script>
+<script>
+(function () {
+  function sendArchiveHeight() {
+    const height = Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight
+    );
+
+    parent.postMessage({
+      type: "ccArchiveHeight",
+      height: height
+    }, "*");
+  }
+
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(sendArchiveHeight);
+    observer.observe(document.documentElement);
+    observer.observe(document.body);
+  }
+
+  new MutationObserver(sendArchiveHeight).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true
+  });
+
+  window.addEventListener("load", sendArchiveHeight);
+  window.addEventListener("resize", sendArchiveHeight);
+
+  setTimeout(sendArchiveHeight, 300);
+  setTimeout(sendArchiveHeight, 1000);
+})();
+</script>
 </body></html>
